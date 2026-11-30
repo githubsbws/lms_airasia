@@ -1,8 +1,13 @@
 <?php
 
 use App\Http\Controllers\admin\AdminController;
+use App\Http\Controllers\admin\UserManageController;
 use App\Http\Controllers\admin\PermissionController;
+use App\Http\Controllers\admin\HowtoController;
+use App\Http\Controllers\admin\FaqController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\HowToFrontController;
+use App\Http\Controllers\FaqFrontController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\course\CategoryCourseController;
 use App\Http\Controllers\admin\Course\CourseOnlineController;
@@ -61,13 +66,9 @@ Route::get('/document', function () {
     return view('frontend.document');
 })->name('document.index');
 
-Route::get('/how-to-use', function () {
-    return view('frontend.how-to-use');
-})->name('how-to-use');
+Route::get('/how-to-use', [HowToFrontController::class, 'index'])->name('how-to-use');
 
-Route::get('/faq', function () {
-    return view('frontend.faq');
-})->name('faq');
+Route::get('/faq', [FaqFrontController::class, 'index'])->name('faq');
 
 Route::get('/contact', function () {
     return view('frontend.contact');

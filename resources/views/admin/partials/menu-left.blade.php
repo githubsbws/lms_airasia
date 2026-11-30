@@ -35,7 +35,7 @@
                         $href = ! empty($item['route']) ? route($item['route']) : '#';
                     @endphp
 
-                    <li class="nav-item {{ $hasChildren ? '' : '' }}">
+                    <li class="nav-item {{ $hasActiveChild ? 'menu-open' : '' }}">
 
                         <a href="{{ $href }}" class="nav-link {{ $isActive ? 'active' : '' }}">
                             <i class="nav-icon {{ $item['icon'] ?? 'bi-dot' }}"></i>
@@ -62,7 +62,6 @@
                                     @endphp
                                     <li class="nav-item">
                                         <a href="{{ $childHref }}" class="nav-link {{ $childActive ? 'active' : '' }}">
-                                            <i class="nav-icon bi bi-circle"></i>
                                             <p>{{ $childLabel }}</p>
                                         </a>
                                     </li>
