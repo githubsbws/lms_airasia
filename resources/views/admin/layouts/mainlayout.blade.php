@@ -8,25 +8,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>@yield('title', 'Admin') - {{ config('app.name', 'ETS') }} Admin</title>
-
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
-
     @stack('styles')
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-
     <div class="app-wrapper">
-
         @include('admin.partials.header')
-
         @include('admin.partials.menu-left')
-
         <main class="app-main">
-
             @if (session('idle_timeout_message'))
                 <div class="app-content-header">
                     <div class="container-fluid">
@@ -37,7 +28,6 @@
                     </div>
                 </div>
             @endif
-
             <div class="app-content-header">
                 <div class="container-fluid">
                     <div class="row">
@@ -52,20 +42,14 @@
                     </div>
                 </div>
             </div>
-
             <div class="app-content">
                 <div class="container-fluid">
                     @yield('content')
                 </div>
             </div>
-
         </main>
-
         @include('admin.partials.footer')
-
     </div>
-
     @stack('scripts')
-
 </body>
 </html>

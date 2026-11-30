@@ -4,7 +4,6 @@
 ========================================================== --}}
 <nav class="app-header navbar navbar-expand bg-body">
     <div class="container-fluid">
-
         {{-- Sidebar Toggle --}}
         <ul class="navbar-nav">
             <li class="nav-item">
@@ -13,10 +12,8 @@
                 </a>
             </li>
         </ul>
-
         {{-- Right --}}
         <ul class="navbar-nav ms-auto">
-
             {{-- Language Switcher --}}
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="admin-language-menu" data-bs-toggle="dropdown"
@@ -36,7 +33,6 @@
                     </li>
                 </ul>
             </li>
-
             {{-- User Menu --}}
             <li class="nav-item dropdown user-menu">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
@@ -62,8 +58,6 @@
                     </li>
                 </ul>
             </li>
-
         </ul>
-
     </div>
 </nav>
