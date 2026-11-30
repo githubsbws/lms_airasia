@@ -119,6 +119,10 @@ return [
         'key' => 'how_to',
         'icon' => 'bi-question-circle-fill',
         'route' => null,
+        'children' => [
+            ['key' => 'how_to_create', 'route' => 'admin.howto.create'],
+            ['key' => 'how_to_list', 'route' => 'admin.howto.list'],
+        ],
     ],
 
     [
@@ -126,6 +130,10 @@ return [
         'key' => 'faq',
         'icon' => 'bi-patch-question-fill',
         'route' => null,
+        'children' => [
+            ['key' => 'faq_create', 'route' => 'admin.faq.create'],
+            ['key' => 'faq_list', 'route' => 'admin.faq.list'],
+        ],
     ],
 
     [
@@ -133,6 +141,10 @@ return [
         'key' => 'permission',
         'icon' => 'bi-shield-lock-fill',
         'route' => null,
+        'children' => [
+            ['key' => 'admin_group', 'route' => 'admin.permission.group'],
+            ['key' => 'admin_user', 'route' => 'admin.permission.user'],
+        ],
     ],
 
     [
@@ -175,6 +187,12 @@ return [
         'key' => 'member_management',
         'icon' => 'bi-people-fill',
         'route' => null,
+        'children' => [
+            ['key' => 'user_approve', 'route' => 'admin.user.manage'],
+            ['key' => 'user_add', 'route' => 'admin.user.manage'],
+            ['key' => 'user_add_excel', 'route' => 'admin.user.manage'],
+            ['key' => 'admin_user_manage', 'route' => 'admin.user.manage'],
+        ],
     ],
 
     [
