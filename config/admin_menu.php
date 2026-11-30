@@ -25,54 +25,64 @@ return [
         'route' => 'admin.home',
     ],
 
-    [
-        'id' => 4,
-        'key' => 'setting',
-        'icon' => 'bi-gear-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 4,
+    //     'key' => 'setting',
+    //     'icon' => 'bi-gear-fill',
+    //     'route' => null,
+    // ],
+
+    // [
+    //     'id' => 5,
+    //     'key' => 'about_us',
+    //     'icon' => 'bi-info-lg',
+    //     'route' => null,
+    // ],
+
+    // [
+    //     'id' => 6,
+    //     'key' => 'condition',
+    //     'icon' => 'bi-gear-fill',
+    //     'route' => null,
+    // ],
+
+    // [
+    //     'id' => 7,
+    //     'key' => 'contact_us',
+    //     'icon' => 'bi-people',
+    //     'route' => null,
+    // ],
+
+    // [
+    //     'id' => 8,
+    //     'key' => 'news_management',
+    //     'icon' => 'bi-newspaper',
+    //     'route' => null,
+    // ],
+
+    // [
+    //     'id' => 9,
+    //     'key' => 'catagory',
+    //     'icon' => 'bi-bookmark-fill',
+    //     'route' => null,
+    //     'badge' => 1,
+    // ],
 
     [
-        'id' => 5,
-        'key' => 'about_us',
-        'icon' => 'bi-info-lg',
-        'route' => null,
-    ],
-
-    [
-        'id' => 6,
-        'key' => 'condition',
-        'icon' => 'bi-gear-fill',
-        'route' => null,
-    ],
-
-    [
-        'id' => 7,
-        'key' => 'contact_us',
-        'icon' => 'bi-people',
-        'route' => null,
-    ],
-
-    [
-        'id' => 8,
-        'key' => 'news_management',
-        'icon' => 'bi-newspaper',
-        'route' => null,
-    ],
-
-    [
-        'id' => 9,
-        'key' => 'catagory',
-        'icon' => 'bi-bookmark-fill',
-        'route' => null,
-        'badge' => 1,
+        'id'     => 9,
+        'key'    => 'catagory',
+        'icon'   => 'bi-bookmark-fill',
+        'route'  => 'admin.category-course.index',
+        'active' => 'admin.category-course.*', // ให้เมนู active ตอนอยู่หน้า create/edit/show ด้วย
+        'badge'  => 1,
     ],
 
     [
         'id' => 10,
         'key' => 'course',
         'icon' => 'bi-book-fill',
-        'route' => null,
+        'route' => 'admin.course-online.index',
+        'active' => 'admin.course-online.*', // ให้เมนู active ตอนอยู่หน้า create/edit/show/exams/teachers ด้วย
         'badge' => 2,
     ],
 
@@ -92,13 +102,13 @@ return [
         'badge' => 4,
     ],
 
-    [
-        'id' => 13,
-        'key' => 'training_evaluate',
-        'icon' => 'bi-clipboard-check-fill',
-        'route' => null,
-        'badge' => 5,
-    ],
+    // [
+    //     'id' => 13,
+    //     'key' => 'training_evaluate',
+    //     'icon' => 'bi-clipboard-check-fill',
+    //     'route' => null,
+    //     'badge' => 5,
+    // ],
 
     [
         'id' => 14,
@@ -107,26 +117,26 @@ return [
         'route' => null,
     ],
 
-    [
-        'id' => 15,
-        'key' => 'organization_management',
-        'icon' => 'bi-diagram-3-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 15,
+    //     'key' => 'organization_management',
+    //     'icon' => 'bi-diagram-3-fill',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 16,
-        'key' => 'how_to',
-        'icon' => 'bi-question-circle-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 16,
+    //     'key' => 'how_to',
+    //     'icon' => 'bi-question-circle-fill',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 17,
-        'key' => 'faq',
-        'icon' => 'bi-patch-question-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 17,
+    //     'key' => 'faq',
+    //     'icon' => 'bi-patch-question-fill',
+    //     'route' => null,
+    // ],
 
     [
         'id' => 18,
@@ -135,40 +145,40 @@ return [
         'route' => null,
     ],
 
-    [
-        'id' => 19,
-        'key' => 'document',
-        'icon' => 'bi-file-earmark-text-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 19,
+    //     'key' => 'document',
+    //     'icon' => 'bi-file-earmark-text-fill',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 20,
-        'key' => 'vdo',
-        'icon' => 'bi-camera-video-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 20,
+    //     'key' => 'vdo',
+    //     'icon' => 'bi-camera-video-fill',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 21,
-        'key' => 'advertise_image',
-        'icon' => 'bi-image-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 21,
+    //     'key' => 'advertise_image',
+    //     'icon' => 'bi-image-fill',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 22,
-        'key' => 'information',
-        'icon' => 'bi-megaphone-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 22,
+    //     'key' => 'information',
+    //     'icon' => 'bi-megaphone-fill',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 23,
-        'key' => 'private_message',
-        'icon' => 'bi-chat-dots-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 23,
+    //     'key' => 'private_message',
+    //     'icon' => 'bi-chat-dots-fill',
+    //     'route' => null,
+    // ],
 
     [
         'id' => 24,
@@ -177,12 +187,12 @@ return [
         'route' => null,
     ],
 
-    [
-        'id' => 25,
-        'key' => 'issue_report',
-        'icon' => 'bi-exclamation-triangle-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 25,
+    //     'key' => 'issue_report',
+    //     'icon' => 'bi-exclamation-triangle-fill',
+    //     'route' => null,
+    // ],
 
     // [
     //     'key' => 'orgchart',
@@ -190,12 +200,12 @@ return [
     //     'route' => null,
     // ],
 
-    [
-        'id' => 27,
-        'key' => 'lesson_notification',
-        'icon' => 'bi-bell-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 27,
+    //     'key' => 'lesson_notification',
+    //     'icon' => 'bi-bell-fill',
+    //     'route' => null,
+    // ],
 
     [
         'id' => 28,
@@ -217,60 +227,60 @@ return [
     //     'route' => null,
     // ],
 
-    [
-        'id' => 31,
-        'key' => 'captcha',
-        'icon' => 'bi-shield-check',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 31,
+    //     'key' => 'captcha',
+    //     'icon' => 'bi-shield-check',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 32,
-        'key' => 'group',
-        'icon' => 'bi-building',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 32,
+    //     'key' => 'group',
+    //     'icon' => 'bi-building',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 33,
-        'key' => 'station',
-        'icon' => 'bi-building',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 33,
+    //     'key' => 'station',
+    //     'icon' => 'bi-building',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 34,
-        'key' => 'section',
-        'icon' => 'bi-building',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 34,
+    //     'key' => 'section',
+    //     'icon' => 'bi-building',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 35,
-        'key' => 'department',
-        'icon' => 'bi-building',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 35,
+    //     'key' => 'department',
+    //     'icon' => 'bi-building',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 36,
-        'key' => 'position',
-        'icon' => 'bi-building',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 36,
+    //     'key' => 'position',
+    //     'icon' => 'bi-building',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 37,
-        'key' => 'results_to_mail',
-        'icon' => 'bi-envelope-fill',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 37,
+    //     'key' => 'results_to_mail',
+    //     'icon' => 'bi-envelope-fill',
+    //     'route' => null,
+    // ],
 
-    [
-        'id' => 38,
-        'key' => 'system_log',
-        'icon' => 'bi-journal-text',
-        'route' => null,
-    ],
+    // [
+    //     'id' => 38,
+    //     'key' => 'system_log',
+    //     'icon' => 'bi-journal-text',
+    //     'route' => null,
+    // ],
 
 ];

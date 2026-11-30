@@ -31,7 +31,7 @@
                     @php
                         $hasChildren = ! empty($item['children']);
                         $label = __('admin/menuleft.'.$item['key']);
-                        $isActive = ! empty($item['route']) && request()->routeIs($item['route']);
+                        $isActive = ! empty($item['route']) && request()->routeIs($item['active'] ?? $item['route']);
                         $href = ! empty($item['route']) ? route($item['route']) : '#';
                     @endphp
 

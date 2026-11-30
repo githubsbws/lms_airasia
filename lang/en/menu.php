@@ -7,4 +7,6 @@ return [
     'faq' => 'FAQ',
     'contact' => 'Contact us',
     'username' => 'Username',
+    'course'          => 'Courses',
+    'category_course' => 'Course Categories',
 ];

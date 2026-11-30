@@ -4,6 +4,8 @@ use App\Http\Controllers\admin\AdminController;
 use App\Http\Controllers\admin\PermissionController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\course\CategoryCourseController;
+use App\Http\Controllers\admin\Course\CourseOnlineController;
 
 /*
 |--------------------------------------------------------------------------
@@ -93,4 +95,50 @@ Route::prefix('admin')->middleware(['auth', 'ensureIsAdmin'])->group(function ()
     Route::get('/', [AdminController::class, 'index'])->name('admin.home');
 
     Route::get('permission',[PermissionController::class, 'index'])->name('admin.permission');
+
+        Route::resource('category-course', CategoryCourseController::class)
+        ->parameters(['category-course' => 'categoryCourse'])
+        ->names('admin.category-course');
+});
+
+Route::middleware(['auth', 'ensureIsAdmin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::controller(CourseOnlineController::class)
+        ->prefix('course-online')
+        ->name('course-online.')
+        ->where([
+            'course' => '[0-9]+',
+            'manage' => '[0-9]+',
+            'courseId' => '[0-9]+',
+            'userId' => '[0-9]+',
+        ])
+        ->group(function () {
+            // หลักสูตร
+            Route::get('/', 'index')->name('index');                                   // index
+            Route::get('/create', 'create')->name('create');                           // create (GET)
+            Route::post('/', 'store')->name('store');                                  // create (POST)
+            Route::get('/{course}', 'show')->name('show');                             // view
+            Route::get('/{course}/edit', 'edit')->name('edit');                        // update (GET)
+            Route::put('/{course}', 'update')->name('update');                         // update (POST)
+            Route::delete('/{course}', 'destroy')->name('destroy');                    // delete
+            Route::delete('/', 'multiDestroy')->name('multi-destroy');                 // MultiDelete
+            Route::patch('/{course}/status', 'toggleStatus')->name('toggle-status');   // active
+            Route::post('/sequence', 'sequence')->name('sequence');                    // sequence
+            Route::get('/category-courses', 'categoryCourses')->name('category-courses'); // courseAjax
+
+            // จัดเรียงบทเรียน
+            Route::get('/{course}/lessons/sort', 'sortLessons')->name('lessons.sort');         // sortLesson
+            Route::post('/{course}/lessons/sort', 'saveLessonOrder')->name('lessons.save-order'); // save_categories
+
+            // ชุดข้อสอบ (type = course)
+            Route::get('/{course}/exams', 'exams')->name('exams');                             // formcourse (GET)
+            Route::post('/{course}/exams', 'storeExam')->name('exams.store');                  // formcourse (POST)
+            Route::delete('/{course}/exams', 'multiDestroyExam')->name('exams.multi-destroy'); // Coursemanage/MultiDelete
+            Route::get('/exams/{manage}/edit', 'editExam')->name('exams.edit');                // updatecourse (GET)
+            Route::put('/exams/{manage}', 'updateExam')->name('exams.update');                 // updatecourse (POST)
+            Route::delete('/exams/{manage}', 'destroyExam')->name('exams.destroy');            // Coursemanage/delete
+
+
+            // ใบประกาศ PDF ?style=1 = สองผู้ลงนาม
+            Route::get('/certificate/{courseId}/{userId}', 'certificate')->name('certificate'); // printPDF
+        });
 });
