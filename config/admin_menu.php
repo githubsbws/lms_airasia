@@ -82,7 +82,7 @@ return [
         'key' => 'course',
         'icon' => 'bi-book-fill',
         'route' => 'admin.course-online.index',
-        'active' => 'admin.course-online.*', // ให้เมนู active ตอนอยู่หน้า create/edit/show/exams/teachers ด้วย
+        'active' => 'admin.course-online.*', // active ทุกหน้าของหลักสูตร: รายการ / เพิ่ม / แก้ไข / ดู / จัดเรียงบทเรียน / ชุดข้อสอบ
         'badge' => 2,
     ],
 

@@ -30,8 +30,12 @@
 
                     @php
                         $hasChildren = ! empty($item['children']);
+                        // เมนูย่อยตัวไหนตรงกับหน้าปัจจุบัน → กางเมนูแม่ค้างไว้ (menu-open)
+                        $hasActiveChild = $hasChildren && collect($item['children'])->contains(
+                            fn ($child) => ! empty($child['route']) && request()->routeIs($child['active'] ?? $child['route'])
+                        );
                         $label = __('admin/menuleft.'.$item['key']);
-                        $isActive = ! empty($item['route']) && request()->routeIs($item['active'] ?? $item['route']);
+                        $isActive = $hasActiveChild || (! empty($item['route']) && request()->routeIs($item['active'] ?? $item['route']));
                         $href = ! empty($item['route']) ? route($item['route']) : '#';
                     @endphp
 
@@ -57,7 +61,7 @@
                                 @foreach ($item['children'] as $child)
                                     @php
                                         $childLabel = __('admin/menuleft.'.$child['key']);
-                                        $childActive = ! empty($child['route']) && request()->routeIs($child['route']);
+                                        $childActive = ! empty($child['route']) && request()->routeIs($child['active'] ?? $child['route']);
                                         $childHref = ! empty($child['route']) ? route($child['route']) : '#';
                                     @endphp
                                     <li class="nav-item">
