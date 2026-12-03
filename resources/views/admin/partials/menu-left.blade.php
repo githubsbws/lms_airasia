@@ -6,7 +6,16 @@
 | หมายเหตุ: ยังไม่กรองตาม permission จริง (tbl_admin_group/tbl_permission)
 | ตอนนี้ superuser หรือไม่ก็เห็นเมนูเหมือนกันหมดไปก่อน — จะผูก
 | Gate::define('menu', ...) + @canmenu() ทีหลังตาม design.md หัวข้อ 2
+|
+| ถ้า route ที่ตั้งใน config ยังไม่มี (ยังไม่ได้ลงโมดูล / route cache ค้าง)
+| เมนูนั้นจะลิงก์เป็น # แทนการ error ทั้งหน้า — ตอน APP_DEBUG=true จะมี
+| ไอคอนเตือนสีเหลืองพร้อมชื่อ route ให้เห็น (ดู EX-15 ใน exam-functions.md)
 ========================================================== --}}
+@php
+    // route ที่ยังไม่มี → null (ไม่ error), มี → URL
+    $menuUrl = fn (?string $name) => $name && \Illuminate\Support\Facades\Route::has($name) ? route($name) : null;
+    $menuMissing = fn (?string $name) => $name && ! \Illuminate\Support\Facades\Route::has($name);
+@endphp
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
 
     <div class="sidebar-brand">
@@ -36,7 +45,8 @@
                         );
                         $label = __('admin/menuleft.'.$item['key']);
                         $isActive = $hasActiveChild || (! empty($item['route']) && request()->routeIs($item['active'] ?? $item['route']));
-                        $href = ! empty($item['route']) ? route($item['route']) : '#';
+                        $href = $menuUrl($item['route'] ?? null) ?? '#';
+                        $missing = $menuMissing($item['route'] ?? null);
                     @endphp
 
                     <li class="nav-item {{ $hasActiveChild ? 'menu-open' : '' }}">
@@ -49,6 +59,9 @@
                                         <span class="menu-step-badge">{{ $item['badge'] }}</span>
                                     @endif
                                     {{ $label }}
+                                    @if ($missing && config('app.debug'))
+                                        <i class="bi bi-exclamation-triangle-fill text-warning" title="Route [{{ $item['route'] }}] not defined"></i>
+                                    @endif
                                 </span>
                                 @if ($hasChildren)
                                     <i class="nav-arrow bi bi-chevron-right"></i>
@@ -62,11 +75,17 @@
                                     @php
                                         $childLabel = __('admin/menuleft.'.$child['key']);
                                         $childActive = ! empty($child['route']) && request()->routeIs($child['active'] ?? $child['route']);
-                                        $childHref = ! empty($child['route']) ? route($child['route']) : '#';
+                                        $childHref = $menuUrl($child['route'] ?? null) ?? '#';
+                                        $childMissing = $menuMissing($child['route'] ?? null);
                                     @endphp
                                     <li class="nav-item">
                                         <a href="{{ $childHref }}" class="nav-link {{ $childActive ? 'active' : '' }}">
-                                            <p>{{ $childLabel }}</p>
+                                            <p>
+                                                {{ $childLabel }}
+                                                @if ($childMissing && config('app.debug'))
+                                                    <i class="bi bi-exclamation-triangle-fill text-warning" title="Route [{{ $child['route'] }}] not defined"></i>
+                                                @endif
+                                            </p>
                                         </a>
                                     </li>
                                 @endforeach

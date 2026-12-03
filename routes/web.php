@@ -13,6 +13,10 @@ use App\Http\Controllers\Admin\course\CategoryCourseController;
 use App\Http\Controllers\admin\Course\CourseOnlineController;
 use App\Http\Controllers\admin\Course\LessonController;
 use App\Http\Controllers\admin\Course\LessonFileController;
+use App\Http\Controllers\admin\Exam\CourseExamController;
+use App\Http\Controllers\admin\Exam\LessonExamController;
+use App\Models\Coursegrouptesting;
+use App\Models\Grouptesting;
 
 /*
 |--------------------------------------------------------------------------
@@ -184,4 +188,41 @@ Route::middleware(['auth', 'ensureIsAdmin'])->prefix('admin')->name('admin.')->g
                 Route::delete('/{lesson}', 'destroy')->name('destroy');
             });
         });
+
+    // ชุดข้อสอบบทเรียน (EX-01…EX-07) — อยู่ในกลุ่มนี้แล้ว จึงใส่แค่ prefix 'lesson-exams' / name 'lesson-exams.'
+    // (กลุ่มนอกเติม /admin และ admin. ให้เอง → /admin/lesson-exams, admin.lesson-exams.*)
+    Route::prefix('lesson-exams')
+        ->name('lesson-exams.')
+        ->controller(LessonExamController::class)
+        ->whereNumber('lessonExam')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::delete('/', 'multiDestroy')->name('multi-destroy');
+            Route::get('/{lessonExam}', 'show')->name('show');
+            Route::get('/{lessonExam}/edit', 'edit')->name('edit');
+            Route::put('/{lessonExam}', 'update')->name('update');
+            Route::delete('/{lessonExam}', 'destroy')->name('destroy');
+        });
+
+    // ชุดข้อสอบหลักสูตร (EX-08…EX-14) → /admin/course-exams, admin.course-exams.*
+    Route::prefix('course-exams')
+        ->name('course-exams.')
+        ->controller(CourseExamController::class)
+        ->whereNumber('courseExam')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::delete('/', 'multiDestroy')->name('multi-destroy');
+            Route::get('/{courseExam}', 'show')->name('show');
+            Route::get('/{courseExam}/edit', 'edit')->name('edit');
+            Route::put('/{courseExam}', 'update')->name('update');
+            Route::delete('/{courseExam}', 'destroy')->name('destroy');
+        });
 });
+
+// ชุดข้อสอบที่ถูกลบแล้ว (active = 'n') หรือเป็นแถวภาษาอื่นของ Yii → 404 (ใช้กับ {lessonExam} / {courseExam} ด้านบน)
+Route::bind('lessonExam', fn (string $value) => Grouptesting::query()->active()->roots()->findOrFail((int) $value));
+Route::bind('courseExam', fn (string $value) => Coursegrouptesting::query()->active()->findOrFail((int) $value));

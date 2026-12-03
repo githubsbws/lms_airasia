@@ -49,5 +49,9 @@ return [
     'department' => 'Department',
     'position' => 'Position',
     'results_to_mail' => 'Results To Mail',
-    'system_log' => 'System Log'
+    'system_log' => 'System Log',
+    'lesson_exam_create' => 'Add lesson exam',
+    'lesson_exam'        => 'Manage lesson exam',
+    'course_exam_create' => 'Add course exam',
+    'course_exam'        => 'Manage course exam'
 ];

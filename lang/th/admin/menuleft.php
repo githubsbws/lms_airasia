@@ -49,5 +49,9 @@ return [
     'department' => 'แผนก',
     'position' => 'ตำแหน่ง',
     'results_to_mail' => 'ระบบการส่งผลการเรียนผ่านทางEmail',
-    'system_log' => 'ระบบเก็บ Log การใช้งานระบบ'
+    'system_log' => 'ระบบเก็บ Log การใช้งานระบบ',
+    'lesson_exam_create' => 'เพิ่มชุดข้อสอบบทเรียน',
+    'lesson_exam'        => 'จัดการชุดข้อสอบบทเรียน',
+    'course_exam_create' => 'เพิ่มชุดข้อสอบหลักสูตร',
+    'course_exam'        => 'จัดการชุดข้อสอบหลักสูตร',
 ];

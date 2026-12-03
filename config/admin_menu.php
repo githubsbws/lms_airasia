@@ -91,15 +91,46 @@ return [
         'key' => 'lesson',
         'icon' => 'bi-collection-play-fill',
         'route' => 'admin.lessons.index',
+        'active' => 'admin.lessons.*', // ให้เมนู active ตอนอยู่หน้าเพิ่ม / แก้ไข / ดู / ชุดข้อสอบของบทเรียนด้วย
         'badge' => 3,
     ],
 
+    // ข้อสอบ (EX-15): Yii Grouptesting = ชุดข้อสอบบทเรียน, Coursegrouptesting = ชุดข้อสอบหลักสูตร
+    // ข้อความเมนูย่อยอยู่ที่ lang/{th,en}/admin/menuleft.php key lesson_exam_create, lesson_exam, course_exam_create, course_exam
+    // 'active' รับได้ทั้ง string และ array ของชื่อ route (ใช้ * ได้)
     [
         'id' => 12,
         'key' => 'exam',
         'icon' => 'bi-pencil-square',
         'route' => null,
+        'active' => ['admin.lesson-exams.*', 'admin.course-exams.*'],
         'badge' => 4,
+        'children' => [
+            [
+                'key' => 'lesson_exam_create',
+                'icon' => 'bi-plus-circle',
+                'route' => 'admin.lesson-exams.create',
+                'active' => 'admin.lesson-exams.create',
+            ],
+            [
+                'key' => 'lesson_exam',
+                'icon' => 'bi-journal-check',
+                'route' => 'admin.lesson-exams.index',
+                'active' => ['admin.lesson-exams.index', 'admin.lesson-exams.show', 'admin.lesson-exams.edit'],
+            ],
+            [
+                'key' => 'course_exam_create',
+                'icon' => 'bi-plus-circle',
+                'route' => 'admin.course-exams.create',
+                'active' => 'admin.course-exams.create',
+            ],
+            [
+                'key' => 'course_exam',
+                'icon' => 'bi-journal-bookmark',
+                'route' => 'admin.course-exams.index',
+                'active' => ['admin.course-exams.index', 'admin.course-exams.show', 'admin.course-exams.edit'],
+            ],
+        ],
     ],
 
     // [
