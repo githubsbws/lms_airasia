@@ -84,12 +84,12 @@ class CourseOnline extends Model
 
     public function creator(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'create_by');
+        return $this->belongsTo(Users::class, 'create_by');
     }
 
     public function updater(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'update_by');
+        return $this->belongsTo(Users::class, 'update_by');
     }
 
     /** เดิมใน index.php: มีตารางเรียน หรืออยู่หมวด 1 = TMS — db_airasia ไม่มีตารางเรียน จึงดูจากหมวดอย่างเดียว */

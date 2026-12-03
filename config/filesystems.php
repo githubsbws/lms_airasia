@@ -47,6 +47,17 @@ return [
             'report' => false,
         ],
 
+        // รูปหลักสูตร (ชุด CourseOnline) — เก็บใน storage/app/public/courseonline/{course_id}/{original|thumb|small}/
+        // ใช้ที่เดียวกับ disk "public" จึงเปิดผ่าน /storage/courseonline/... ได้ (ต้องเคยรัน php artisan storage:link)
+        'uploads' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

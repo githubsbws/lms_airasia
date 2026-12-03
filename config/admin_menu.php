@@ -90,7 +90,7 @@ return [
         'id' => 11,
         'key' => 'lesson',
         'icon' => 'bi-collection-play-fill',
-        'route' => null,
+        'route' => 'admin.lessons.index',
         'badge' => 3,
     ],
 

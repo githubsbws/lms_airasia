@@ -11,6 +11,8 @@ use App\Http\Controllers\FaqFrontController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\course\CategoryCourseController;
 use App\Http\Controllers\admin\Course\CourseOnlineController;
+use App\Http\Controllers\admin\Course\LessonController;
+use App\Http\Controllers\admin\Course\LessonFileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -141,5 +143,45 @@ Route::middleware(['auth', 'ensureIsAdmin'])->prefix('admin')->name('admin.')->g
 
             // ใบประกาศ PDF ?style=1 = สองผู้ลงนาม
             Route::get('/certificate/{courseId}/{userId}', 'certificate')->name('certificate'); // printPDF
+        });
+
+    // บทเรียน — อยู่ในกลุ่มนี้แล้ว จึงใส่แค่ prefix 'lessons' / name 'lessons.'
+    // (กลุ่มนอกเติม /admin และ admin. ให้เอง → /admin/lessons, admin.lessons.*)
+    Route::prefix('lessons')
+        ->name('lessons.')
+        ->whereNumber(['lesson', 'manage', 'id'])
+        ->group(function () {
+            // ไฟล์ (อัปโหลด / ดาวน์โหลด / เปลี่ยนชื่อ / ลบ / แปลงสไลด์)
+            Route::controller(LessonFileController::class)
+                ->whereIn('kind', ['video', 'pdf', 'doc', 'scorm'])
+                ->group(function () {
+                    Route::post('/uploads/{kind}', 'upload')->name('uploads.store');
+                    Route::get('/files/{kind}/{id}/download', 'download')->name('files.download');
+                    Route::patch('/files/{kind}/{id}', 'rename')->name('files.rename');
+                    Route::delete('/files/{kind}/{id}', 'destroy')->name('files.destroy');
+                    Route::post('/files/pdf/{id}/slides', 'slides')->name('files.slides');
+                });
+
+            Route::controller(LessonController::class)->group(function () {
+                // ชุดข้อสอบ — {type} = pre (ก่อนเรียน) | post (หลังเรียน)
+                Route::whereIn('type', ['pre', 'post'])->group(function () {
+                    Route::get('/{lesson}/exams/{type}', 'exams')->name('exams');
+                    Route::post('/{lesson}/exams/{type}', 'storeExam')->name('exams.store');
+                    Route::delete('/{lesson}/exams/{type}', 'multiDestroyExam')->name('exams.multi-destroy');
+                });
+                Route::get('/exams/{manage}/edit', 'editExam')->name('exams.edit');
+                Route::put('/exams/{manage}', 'updateExam')->name('exams.update');
+                Route::delete('/exams/{manage}', 'destroyExam')->name('exams.destroy');
+
+                // บทเรียน
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::delete('/', 'multiDestroy')->name('multi-destroy');
+                Route::get('/{lesson}', 'show')->name('show');
+                Route::get('/{lesson}/edit', 'edit')->name('edit');
+                Route::put('/{lesson}', 'update')->name('update');
+                Route::delete('/{lesson}', 'destroy')->name('destroy');
+            });
         });
 });
