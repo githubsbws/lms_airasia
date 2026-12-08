@@ -17,6 +17,8 @@ use App\Http\Controllers\admin\Exam\CourseExamController;
 use App\Http\Controllers\admin\Exam\LessonExamController;
 use App\Models\Coursegrouptesting;
 use App\Models\Grouptesting;
+use App\Http\Controllers\admin\Reset\ResetActionController;
+use App\Http\Controllers\admin\Reset\ResetListController;
 
 /*
 |--------------------------------------------------------------------------
@@ -226,3 +228,31 @@ Route::middleware(['auth', 'ensureIsAdmin'])->prefix('admin')->name('admin.')->g
 // ชุดข้อสอบที่ถูกลบแล้ว (active = 'n') หรือเป็นแถวภาษาอื่นของ Yii → 404 (ใช้กับ {lessonExam} / {courseExam} ด้านบน)
 Route::bind('lessonExam', fn (string $value) => Grouptesting::query()->active()->roots()->findOrFail((int) $value));
 Route::bind('courseExam', fn (string $value) => Coursegrouptesting::query()->active()->findOrFail((int) $value));
+
+Route::middleware(['auth', 'ensureIsAdmin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        // ---- คัดลอกตั้งแต่บรรทัดนี้ ----
+        Route::prefix('reset')->name('reset.')->group(function () {
+            // หน้ารายชื่อ 3 แบบ (เมนูย่อย)
+            Route::get('courses', [ResetListController::class, 'courses'])->name('courses');       // แบบที่ 1 รายวิชา
+            Route::get('schedules', [ResetListController::class, 'schedules'])->name('schedules'); // แบบที่ 2 schedule
+            Route::get('users', [ResetListController::class, 'users'])->name('users');             // แบบที่ 3 รายบุคคล
+
+            // หน้าต่าง Reset รายคน ({user} = users.id)
+            Route::get('users/{user}/learn', [ResetActionController::class, 'learnOptions'])
+                ->whereNumber('user')->name('users.learn-options');
+            Route::post('users/{user}/learn', [ResetActionController::class, 'resetLearn'])
+                ->whereNumber('user')->name('users.learn');
+            Route::get('users/{user}/exam', [ResetActionController::class, 'examOptions'])
+                ->whereNumber('user')->name('users.exam-options');
+            Route::post('users/{user}/exam', [ResetActionController::class, 'resetExam'])
+                ->whereNumber('user')->name('users.exam');
+            Route::get('users/{user}/history', [ResetActionController::class, 'history'])
+                ->whereNumber('user')->name('users.history');
+        });
+        // ---- ถึงบรรทัดนี้ ----
+
+});

@@ -54,4 +54,7 @@ return [
     'lesson_exam'        => 'จัดการชุดข้อสอบบทเรียน',
     'course_exam_create' => 'เพิ่มชุดข้อสอบหลักสูตร',
     'course_exam'        => 'จัดการชุดข้อสอบหลักสูตร',
+    'reset_by_course'   => 'Reset ตามรายวิชา',
+    'reset_by_schedule' => 'Reset ตาม Schedule',
+    'reset_by_user'     => 'Reset รายบุคคล',
 ];

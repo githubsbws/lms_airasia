@@ -141,11 +141,34 @@ return [
     //     'badge' => 5,
     // ],
 
+    // ระบบรีเซ็ตผลการเรียนการสอบ (RS-12): เมนูย่อย 3 แบบ — รายวิชา / schedule / รายบุคคล
+    // ข้อความเมนูย่อยอยู่ที่ lang/{th,en}/admin/menuleft.php key reset_by_course, reset_by_schedule, reset_by_user
     [
         'id' => 14,
         'key' => 'course_reset',
         'icon' => 'bi-arrow-counterclockwise',
         'route' => null,
+        'active' => 'admin.reset.*',
+        'children' => [
+            [
+                'key' => 'reset_by_course',
+                'icon' => 'bi-journal-text',
+                'route' => 'admin.reset.courses',
+                'active' => 'admin.reset.courses',
+            ],
+            [
+                'key' => 'reset_by_schedule',
+                'icon' => 'bi-calendar-event',
+                'route' => 'admin.reset.schedules',
+                'active' => 'admin.reset.schedules',
+            ],
+            [
+                'key' => 'reset_by_user',
+                'icon' => 'bi-person-lines-fill',
+                'route' => 'admin.reset.users',
+                'active' => 'admin.reset.users',
+            ],
+        ],
     ],
 
     // [

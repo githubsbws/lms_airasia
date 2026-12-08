@@ -53,5 +53,8 @@ return [
     'lesson_exam_create' => 'Add lesson exam',
     'lesson_exam'        => 'Manage lesson exam',
     'course_exam_create' => 'Add course exam',
-    'course_exam'        => 'Manage course exam'
+    'course_exam'        => 'Manage course exam',
+    'reset_by_course'   => 'Reset by course',
+    'reset_by_schedule' => 'Reset by schedule',
+    'reset_by_user'     => 'Reset by learner',
 ];
