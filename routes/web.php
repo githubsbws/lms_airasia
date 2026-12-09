@@ -19,6 +19,11 @@ use App\Models\Coursegrouptesting;
 use App\Models\Grouptesting;
 use App\Http\Controllers\admin\Reset\ResetActionController;
 use App\Http\Controllers\admin\Reset\ResetListController;
+use App\Http\Controllers\admin\Report\ClosedScheduleController;
+use App\Http\Controllers\admin\Report\CourseOverviewController;
+use App\Http\Controllers\admin\Report\DeviceReportController;
+use App\Http\Controllers\admin\Report\LearnerReportController;
+use App\Http\Controllers\admin\Report\PrePostTestReportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -254,5 +259,52 @@ Route::middleware(['auth', 'ensureIsAdmin'])
                 ->whereNumber('user')->name('users.history');
         });
         // ---- ถึงบรรทัดนี้ ----
+
+});
+
+Route::middleware(['auth', 'ensureIsAdmin'])->prefix('admin')->name('admin.')->group(function () {
+
+    // ---------- คัดลอกตั้งแต่บรรทัดนี้ ----------
+    Route::prefix('reports')->name('reports.')->group(function () {
+        // รายงานผู้เรียนตามรายหลักสูตร (Yii: report/ByCourse)
+        Route::get('by-course', [LearnerReportController::class, 'byCourse'])->name('by-course');
+        Route::get('by-course/export/{format}', [LearnerReportController::class, 'exportByCourse'])
+            ->whereIn('format', ['excel', 'pdf'])->name('by-course.export');
+
+        // รายงานผู้เรียนตามหัวข้อวิชา (Yii: report/ByLesson)
+        Route::get('by-lesson', [LearnerReportController::class, 'byLesson'])->name('by-lesson');
+        Route::get('by-lesson/export/{format}', [LearnerReportController::class, 'exportByLesson'])
+            ->whereIn('format', ['excel', 'pdf'])->name('by-lesson.export');
+
+        // รายงานผู้เรียนรายบุคคล (Yii: report/ByUser)
+        Route::get('by-user', [LearnerReportController::class, 'byUser'])->name('by-user');
+        Route::get('by-user/export/{format}', [LearnerReportController::class, 'exportByUser'])
+            ->whereIn('format', ['excel', 'pdf'])->name('by-user.export');
+
+        // รายงานผลการสอบก่อนเรียนและหลังเรียน (Yii: report/BeforAndAfter)
+        Route::get('pre-post-test', [PrePostTestReportController::class, 'index'])->name('pre-post-test');
+        Route::get('pre-post-test/export/{format}', [PrePostTestReportController::class, 'export'])
+            ->whereIn('format', ['excel', 'pdf'])->name('pre-post-test.export');
+
+        // รายงานการเข้าใช้งานผ่านอุปกรณ์ต่าง ๆ (Yii: report/ByPlatform)
+        Route::get('devices', DeviceReportController::class)->name('devices');
+
+        // รายงานภาพรวมของหลักสูตร — Schedule ที่กำลังเปิด (Yii: report/AttendPrint + หน้ารายชื่อเมื่อกดตัวเลข)
+        Route::get('course-overview', [CourseOverviewController::class, 'index'])->name('overview');
+        Route::get('course-overview/export/{format}', [CourseOverviewController::class, 'export'])
+            ->whereIn('format', ['excel', 'pdf'])->name('overview.export');
+        Route::get('course-overview/people', [CourseOverviewController::class, 'people'])->name('overview.people');
+        Route::get('course-overview/people/export/{format}', [CourseOverviewController::class, 'exportPeople'])
+            ->whereIn('format', ['excel', 'pdf'])->name('overview.people.export');
+
+        // รายงานภาพรวมของหลักสูตร — Schedule ที่ปิดแล้ว (Yii: report/AttendPrintBack)
+        Route::get('closed-schedules', [ClosedScheduleController::class, 'index'])->name('closed');
+        Route::get('closed-schedules/export/{format}', [ClosedScheduleController::class, 'export'])
+            ->whereIn('format', ['excel', 'pdf'])->name('closed.export');
+        Route::get('closed-schedules/people', [ClosedScheduleController::class, 'people'])->name('closed.people');
+        Route::get('closed-schedules/people/export/{format}', [ClosedScheduleController::class, 'exportPeople'])
+            ->whereIn('format', ['excel', 'pdf'])->name('closed.people.export');
+    });
+    // ---------- ถึงบรรทัดนี้ ----------
 
 });

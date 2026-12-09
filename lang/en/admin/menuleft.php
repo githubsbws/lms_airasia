@@ -57,4 +57,7 @@ return [
     'reset_by_course'   => 'Reset by course',
     'reset_by_schedule' => 'Reset by schedule',
     'reset_by_user'     => 'Reset by learner',
+    'report_overview'      => 'Course overview (open schedules)',
+    'report_closed'        => 'Course overview (closed schedules)',
+    'report_pre_post_test' => 'Test results',
 ];

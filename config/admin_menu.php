@@ -268,11 +268,34 @@ return [
         'route' => null,
     ],
 
+    // ระบบรายงาน (RP-14): เมนูย่อย 3 รายการตามเมนู Yii เดิม — ข้อความอยู่ที่ lang/{th,en}/admin/menuleft.php key report_*
+    // active ลงท้าย * = เมนูค้างตอนอยู่หน้ารายชื่อ / export ของรายงานนั้นด้วย (เช่น admin.reports.overview.people)
     [
         'id' => 29,
         'key' => 'report',
         'icon' => 'bi-bar-chart-fill',
         'route' => null,
+        'active' => 'admin.reports.*',
+        'children' => [
+            [
+                'key' => 'report_overview',
+                'icon' => 'bi-clipboard-data',
+                'route' => 'admin.reports.overview',
+                'active' => 'admin.reports.overview*',
+            ],
+            [
+                'key' => 'report_closed',
+                'icon' => 'bi-calendar-check',
+                'route' => 'admin.reports.closed',
+                'active' => 'admin.reports.closed*',
+            ],
+            [
+                'key' => 'report_pre_post_test',
+                'icon' => 'bi-clipboard2-check',
+                'route' => 'admin.reports.pre-post-test',
+                'active' => 'admin.reports.pre-post-test*',
+            ],
+        ],
     ],
 
     // [

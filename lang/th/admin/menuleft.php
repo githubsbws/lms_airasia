@@ -57,4 +57,7 @@ return [
     'reset_by_course'   => 'Reset ตามรายวิชา',
     'reset_by_schedule' => 'Reset ตาม Schedule',
     'reset_by_user'     => 'Reset รายบุคคล',
+    'report_overview'      => 'รายงานภาพรวมของหลักสูตร (Schedule ที่กำลังเปิด)',
+    'report_closed'        => 'รายงานภาพรวมของหลักสูตร (Schedule ที่ปิดไปแล้ว)',
+    'report_pre_post_test' => 'รายงานผลสอบ',
 ];
