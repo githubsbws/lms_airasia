@@ -26,6 +26,7 @@ use App\Http\Controllers\admin\Report\LearnerReportController;
 use App\Http\Controllers\admin\Report\PrePostTestReportController;
 use App\Http\Controllers\admin\Member\MemberController;
 use App\Http\Controllers\admin\Member\MemberListController;
+use App\Http\Controllers\admin\Tracking\TrackingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -337,3 +338,17 @@ Route::middleware(['web', 'auth', 'ensureIsAdmin'])->prefix('admin')->name('admi
     // ===== ถึงบรรทัดนี้ =====
 
 });
+
+Route::middleware(['auth', 'ensureIsAdmin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        // ---- คัดลอกตั้งแต่บรรทัดนี้ ----
+        Route::prefix('tracking')->name('tracking.')->group(function () {
+            Route::get('/', [TrackingController::class, 'index'])->name('index');
+            Route::get('/{userId}/courses/{courseId}', [TrackingController::class, 'show'])
+                ->whereNumber(['userId', 'courseId'])
+                ->name('show');
+        });
+        // ---- ถึงบรรทัดนี้ ----
+    });

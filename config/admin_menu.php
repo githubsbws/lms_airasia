@@ -291,11 +291,14 @@ return [
     //     'route' => null,
     // ],
 
+    // ระบบติดตามผู้เรียน (TR-09): หน้ารายการ + หน้าต่าง / หน้าเต็มรายละเอียด — ข้อความใช้ key tracking เดิมใน menuleft.php
+    // active ลงท้าย * = เมนูค้างตอนเปิดหน้าเต็มรายละเอียด (admin.tracking.show) ด้วย
     [
         'id' => 28,
         'key' => 'tracking',
         'icon' => 'bi-graph-up-arrow',
-        'route' => null,
+        'route' => 'admin.tracking.index',
+        'active' => 'admin.tracking.*',
     ],
 
     // ระบบรายงาน (RP-14): เมนูย่อย 3 รายการตามเมนู Yii เดิม — ข้อความอยู่ที่ lang/{th,en}/admin/menuleft.php key report_*
