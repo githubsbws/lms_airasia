@@ -234,11 +234,41 @@ return [
     //     'route' => null,
     // ],
 
+    // ระบบจัดการสมาชิก (MB-18): เมนูย่อยตามเมนู Yii เดิม — ข้อความอยู่ที่ lang/{th,en}/admin/menuleft.php key member_*
+    // ชุดที่ 1 มี 4 รายการ; เพิ่มสมาชิกจาก Excel / Excel (TMS) / รายงานสถานะของสมาชิก จะเพิ่มในชุดที่ 2
+    // หน้า ดู / แก้ไข ใช้ร่วมกันทุกรายการ จึงไฮไลต์แค่เมนูหลัก (admin.members.*)
     [
         'id' => 24,
         'key' => 'member_management',
         'icon' => 'bi-people-fill',
         'route' => null,
+        'active' => 'admin.members.*',
+        'children' => [
+            [
+                'key' => 'member_pending',
+                'icon' => 'bi-person-check',
+                'route' => 'admin.members.pending',
+                'active' => 'admin.members.pending',
+            ],
+            [
+                'key' => 'member_create',
+                'icon' => 'bi-person-plus',
+                'route' => 'admin.members.create',
+                'active' => 'admin.members.create',
+            ],
+            [
+                'key' => 'member_admins',
+                'icon' => 'bi-person-gear',
+                'route' => 'admin.members.admins',
+                'active' => 'admin.members.admins',
+            ],
+            [
+                'key' => 'member_general',
+                'icon' => 'bi-people',
+                'route' => 'admin.members.index',
+                'active' => 'admin.members.index',
+            ],
+        ],
     ],
 
     // [

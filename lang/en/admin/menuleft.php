@@ -60,4 +60,9 @@ return [
     'report_overview'      => 'Course overview (open schedules)',
     'report_closed'        => 'Course overview (closed schedules)',
     'report_pre_post_test' => 'Test results',
+    // ระบบจัดการสมาชิก (MB-18) — เมนูย่อยของ member_management
+    'member_pending' => 'Approve members',
+    'member_create'  => 'Add member',
+    'member_admins'  => 'Members (administrators)',
+    'member_general' => 'Members (general users)',
 ];

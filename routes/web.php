@@ -24,6 +24,8 @@ use App\Http\Controllers\admin\Report\CourseOverviewController;
 use App\Http\Controllers\admin\Report\DeviceReportController;
 use App\Http\Controllers\admin\Report\LearnerReportController;
 use App\Http\Controllers\admin\Report\PrePostTestReportController;
+use App\Http\Controllers\admin\Member\MemberController;
+use App\Http\Controllers\admin\Member\MemberListController;
 
 /*
 |--------------------------------------------------------------------------
@@ -306,5 +308,32 @@ Route::middleware(['auth', 'ensureIsAdmin'])->prefix('admin')->name('admin.')->g
             ->whereIn('format', ['excel', 'pdf'])->name('closed.people.export');
     });
     // ---------- ถึงบรรทัดนี้ ----------
+
+});
+
+Route::middleware(['web', 'auth', 'ensureIsAdmin'])->prefix('admin')->name('admin.')->group(function () {
+
+    // ===== คัดลอกตั้งแต่บรรทัดนี้ =====
+    Route::prefix('members')->name('members.')->group(function () {
+        // MB-05 / MB-06 / MB-01 ตารางรายชื่อ
+        Route::get('/', [MemberListController::class, 'general'])->name('index');
+        Route::get('/admins', [MemberListController::class, 'admins'])->name('admins');
+        Route::get('/pending', [MemberListController::class, 'pending'])->name('pending');
+        // MB-08 Export (general | admins)
+        Route::get('/export/{list}', [MemberListController::class, 'export'])
+            ->whereIn('list', ['general', 'admins'])->name('export');
+
+        // MB-03 / MB-04 เพิ่มสมาชิก
+        Route::get('/create', [MemberController::class, 'create'])->name('create');
+        Route::post('/', [MemberController::class, 'store'])->name('store');
+
+        // MB-09 / MB-10 / MB-11 / MB-02
+        Route::get('/{member}', [MemberController::class, 'show'])->whereNumber('member')->name('show');
+        Route::get('/{member}/edit', [MemberController::class, 'edit'])->whereNumber('member')->name('edit');
+        Route::put('/{member}', [MemberController::class, 'update'])->whereNumber('member')->name('update');
+        Route::delete('/{member}', [MemberController::class, 'destroy'])->whereNumber('member')->name('destroy');
+        Route::post('/{member}/approve', [MemberController::class, 'approve'])->whereNumber('member')->name('approve');
+    });
+    // ===== ถึงบรรทัดนี้ =====
 
 });

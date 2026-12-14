@@ -60,4 +60,9 @@ return [
     'report_overview'      => 'รายงานภาพรวมของหลักสูตร (Schedule ที่กำลังเปิด)',
     'report_closed'        => 'รายงานภาพรวมของหลักสูตร (Schedule ที่ปิดไปแล้ว)',
     'report_pre_post_test' => 'รายงานผลสอบ',
+    // ระบบจัดการสมาชิก (MB-18) — เมนูย่อยของ member_management
+    'member_pending' => 'อนุมัติสมาชิก',
+    'member_create'  => 'เพิ่มสมาชิก',
+    'member_admins'  => 'รายชื่อสมาชิก(ผู้ดูแลระบบ)',
+    'member_general' => 'รายชื่อสมาชิก(สมาชิกทั่วไป)',
 ];
