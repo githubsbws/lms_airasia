@@ -9,7 +9,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HowToFrontController;
 use App\Http\Controllers\FaqFrontController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\course\CategoryCourseController;
+use App\Http\Controllers\Admin\Course\CategoryCourseController;
 use App\Http\Controllers\admin\Course\CourseOnlineController;
 use App\Http\Controllers\admin\Course\LessonController;
 use App\Http\Controllers\admin\Course\LessonFileController;
